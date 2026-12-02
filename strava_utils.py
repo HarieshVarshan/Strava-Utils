@@ -8,6 +8,7 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
+import fetch_activities
 import rename_activities
 
 load_dotenv()
@@ -62,6 +63,7 @@ def session():
 
 # label -> action(session)
 MENU = {
+    "Fetch activities to CSV": fetch_activities.run,
     "Bulk rename activities": rename_activities.run,
 }
 

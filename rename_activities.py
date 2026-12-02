@@ -5,7 +5,8 @@ activity_number is the position in your history, oldest first: 1 = first activit
 import csv
 from pathlib import Path
 
-API = "https://www.strava.com/api/v3"
+from strava_activities import API, fetch_all_activities
+
 RENAMES_FILE = Path("renames.csv")
 
 
@@ -19,14 +20,6 @@ def load_renames():
     return [(int(num), name) for _, num, name in rows]
 
 
-def fetch_all(session):
-    acts, page = [], 1
-    while batch := session.get(f"{API}/athlete/activities", params={"per_page": 200, "page": page}).json():
-        acts += batch
-        page += 1
-    return sorted(acts, key=lambda a: a["start_date"])
-
-
 def run(session):
     print(f"This reads {RENAMES_FILE} (activity_number,new_name); activity_number counts from your first activity.")
     if input(f"Have you updated {RENAMES_FILE} with the activities you want renamed? [y/N] ").lower() != "y":
@@ -36,7 +29,7 @@ def run(session):
     except (OSError, ValueError, KeyError) as e:
         return print(f"Error: {e}")
 
-    acts = fetch_all(session)
+    acts = fetch_all_activities(session)
     print(f"You have {len(acts)} activities on Strava.")
     too_big = [n for n, _ in renames if n > len(acts)]
     if too_big:

@@ -25,6 +25,13 @@ Run `strava_utils.py` for an interactive menu; each feature is its own module.
 
 ## Features
 
+### Fetch activities to CSV
+
+Fetches all your activities and writes them to `activities.csv` with the same
+`activity_number,new_name` columns used by `renames.csv`. Activities are numbered
+oldest first, so you can use the exported file as a starting point for renames.
+If `activities.csv` already exists, the script asks before overwriting it.
+
 ### Bulk rename activities
 
 Reads `renames.csv`:
@@ -51,7 +58,10 @@ Create a module with `run(session)` and add one line to `MENU` in `strava_utils.
 | File | Purpose |
 | --- | --- |
 | `strava_utils.py` | Menu, OAuth, token refresh, re-authorize on failure |
+| `strava_activities.py` | Shared Strava activity fetching |
+| `fetch_activities.py` | Export activities to CSV |
 | `rename_activities.py` | Bulk rename feature |
+| `activities.csv` | Generated activity export |
 | `renames.csv` | Input for bulk rename |
 | `.env.example` | Template for `.env` |
 | `.env` | Your Client ID/Secret (gitignored) |
